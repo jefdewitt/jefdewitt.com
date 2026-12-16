@@ -10,7 +10,7 @@ export const site = {
     "Small tools, ideas and projects at the intersection of technology, human behavior and human connection.",
 
   contact: {
-    email: null as string | null,
+    email: "hello@jefdewitt.com" as string | null,
     github: "https://github.com/jefdewitt" as string | null,
     linkedin: "https://www.linkedin.com/in/jefdewitt/" as string | null,
     resume: "/jef-dewitt-resume.pdf" as string | null,

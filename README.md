@@ -29,7 +29,7 @@ Deploys to Vercel with default settings. Optionally set `NEXT_PUBLIC_SITE_URL` (
 
 ## Common tasks
 
-**Publish an article or video.** Add a file to `src/content/explore/entries/` (copy an existing one), then list it in `src/content/explore/index.ts`. Content is a list of typed blocks: `paragraph`, `heading`, `list`, `quote`, `perspective` (labels a passage as lived experience, interpretation or research), `video` (YouTube ID), `source` (a real, verified citation) and `placeholder`. Set `draft: true` while it's unfinished. Drafts are labelled on the site and kept out of the sitemap and search results. Set `featured: true` to show it on the homepage.
+**Publish an article or video.** Add a file to `src/content/explore/entries/` (copy an existing one), then list it in `src/content/explore/index.ts`. Content is a list of typed blocks: `paragraph`, `heading`, `list`, `quote`, `perspective` (labels a passage as direct experience, interpretation or research), `video` (YouTube ID), `source` (a real, verified citation) and `placeholder`. Set `draft: true` while it's unfinished. Drafts are labelled on the site and kept out of the sitemap and search results. Set `featured: true` to show it on the homepage.
 
 **Add a tool.** Add an entry to `src/content/tools.ts`. Use `status: "in-progress"` until it works; in-progress tools are listed on /tools as "on the workbench" and never linked. A guided, question-by-question tool can reuse `GuidedReflection` with a new config (see `src/tools/whats-mine-to-own.ts`).
 

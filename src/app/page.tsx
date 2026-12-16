@@ -89,7 +89,7 @@ export default function HomePage() {
           An engineer curious about what makes us human.
         </h2>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed">
-          Exploring human behavior through software, artificial intelligence, research and lived
+          Exploring human behavior through software, artificial intelligence, research and direct
           experience.
         </p>
       </Section>

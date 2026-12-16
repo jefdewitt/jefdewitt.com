@@ -5,7 +5,7 @@ import { ArrowLink, Container, PageIntro } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Why this site exists: engineering, science and lived experience in service of human connection.",
+  description: "Why this site exists: engineering, science and direct experience in service of human connection.",
   alternates: { canonical: "/about" },
 };
 
@@ -14,7 +14,7 @@ export default function AboutPage() {
     <>
       <PageIntro eyebrow="About" title="An engineer curious about what makes us human.">
         <p>
-          Exploring human behavior through software, artificial intelligence, research and lived
+          Exploring human behavior through software, artificial intelligence, research and direct
           experience.
         </p>
       </PageIntro>
@@ -39,14 +39,26 @@ export default function AboutPage() {
                   <strong>Science:</strong> exploring the mechanisms behind human behavior and change.
                 </>,
                 <>
-                  <strong>Lived experience:</strong> sharing what personal change actually looks like.
+                  <strong>Direct experience:</strong> sharing what personal change actually looks like.
                 </>,
               ],
             },
             { type: "heading", text: "Why I'm doing this" },
             {
-              type: "placeholder",
-              text: "Your story in your own words: what drew you to sobriety, mental health, relationship science and accountability, and why you build tools about them.",
+              type: "paragraph",
+              text: "I got sober in 2016 after spending much of my adult life trying to get there. I thought sobriety would solve most of my problems. Turns out, I still had a whole lot to learn about myself, how to have healthy relationships, and how to be happy.",
+            },
+            {
+              type: "paragraph",
+              text: "I became fascinated with human behavior, particularly the ways in which we unknowingly work against our own needs. Why do we push away the people we want to be closer to? Why is it so hard to ask for what we need? And why do we continue to make choices that we know aren't good for us?",
+            },
+            {
+              type: "paragraph",
+              text: "Much of what I share here comes from years of therapy, reading, conversations with others, and getting things wrong in my own life. I'm not a mental health professional, nor do I aspire to be one. I'm a guy who's benefited tremendously from learning about this stuff and wants to share it.",
+            },
+            {
+              type: "paragraph",
+              text: "As a software engineer, I also get to explore these interests in a somewhat unique way. I enjoy building things, and I'd like to make some of the concepts and practices that have helped me more accessible to others. If something I've learned or built helps you better understand yourself or improve the quality of your relationships, then this is time well spent.",
             },
             { type: "heading", text: "What I'm not" },
             {

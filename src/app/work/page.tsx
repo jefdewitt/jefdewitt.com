@@ -9,29 +9,144 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
 };
 
-/*
- * PLACEHOLDER content. Replace each entry with real experience.
- * Do not publish invented roles, employers, dates or credentials.
- */
 const experience = [
   {
-    role: "Role title",
-    org: "Organization",
-    dates: "Years",
-    summary: "Placeholder: one or two sentences on what you built and the impact it had.",
+    role: "Graduate Research Engineer",
+    org: "University of Texas at Austin",
+    dates: "2024 – Present",
+    summary:
+      "Building and evaluating LLM applications for healthcare research, with a focus on retrieval-augmented generation (RAG) and therapeutic writing interventions for PTSD. Published research at NeurIPS 2025 exploring responsible applications of AI in healthcare.",
   },
   {
-    role: "Role title",
-    org: "Organization",
-    dates: "Years",
-    summary: "Placeholder: one or two sentences on what you built and the impact it had.",
+    role: "Lead Software Engineer",
+    org: "Ardent MC",
+    dates: "2022 – Present",
+    summary:
+      "Leading the design and development of cloud-native applications supporting federal programs. Reduced frontend build times by 60% and AWS infrastructure costs by 30% while overseeing technical delivery and working across teams.",
+  },
+  {
+    role: "Full Stack Developer",
+    org: "Nelnet",
+    dates: "2022",
+    summary:
+      "Built scalable Node.js APIs and frontend applications using TypeScript. Worked across teams to deliver well-tested, maintainable software.",
+  },
+  {
+    role: "Full Stack Developer",
+    org: "M9 Solutions",
+    dates: "2021 – 2022",
+    summary:
+      "Developed applications supporting large-scale package tracking, statistical reporting, and geospatial data visualization. Modernized existing AngularJS applications and Java Spring APIs.",
+  },
+  {
+    role: "Software Engineer",
+    org: "TwinSpires",
+    dates: "2017 – 2021",
+    summary:
+      "Modernized legacy applications, engineered an AWS cloud migration, and improved payment and wagering systems ahead of the Kentucky Derby. Contributed to frontend improvements associated with 40% year-over-year revenue growth.",
+  },
+  {
+    role: "Frontend Developer",
+    org: "CBS Interactive",
+    dates: "2017",
+    summary:
+      "Improved application performance and usability for a platform serving more than 460,000 monthly visitors.",
+  },
+  {
+    role: "Junior Web Developer",
+    org: "DBS Interactive",
+    dates: "2015 – 2017",
+    summary:
+      "Built responsive websites, hybrid mobile applications, and custom CMS solutions for more than 15 clients across a variety of industries.",
   },
 ];
 
 const skills: { group: string; items: string[] }[] = [
-  { group: "Placeholder: Languages", items: ["Add your languages"] },
-  { group: "Placeholder: Frameworks & platforms", items: ["Add your frameworks"] },
-  { group: "Placeholder: AI & research", items: ["Add your AI and research skills"] },
+  {
+    group: "Languages",
+    items: [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "SQL",
+      "Java",
+      "PHP",
+    ],
+  },
+  {
+    group: "Application development",
+    items: [
+      "Angular",
+      "React",
+      "Node.js",
+      "Spring",
+      "Oracle",
+      "MySQL",
+      "ArcGIS",
+      "Jest",
+      "Cypress",
+    ],
+  },
+  {
+    group: "Cloud & DevOps",
+    items: [
+      "AWS",
+      "EC2",
+      "Docker",
+      "Jenkins",
+      "GitLab CI/CD",
+      "Cloud-native architecture",
+      "Distributed systems",
+    ],
+  },
+  {
+    group: "AI & research",
+    items: [
+      "Machine learning",
+      "Deep learning",
+      "Natural language processing",
+      "Large language models",
+      "Retrieval-augmented generation",
+      "Agentic programming",
+      "LLM evaluation",
+      "PyTorch",
+      "TensorFlow",
+      "Hugging Face",
+      "LangChain",
+      "FAISS",
+      "Healthcare AI",
+    ],
+  },
+  {
+    group: "Technical leadership",
+    items: [
+      "Solution architecture",
+      "Technical planning",
+      "Agile development",
+      "Cross-functional collaboration",
+      "Performance optimization",
+      "Technical debt reduction",
+    ],
+  },
+];
+
+const education = [
+  {
+    degree: "M.S. in Artificial Intelligence",
+    org: "University of Texas at Austin",
+    dates: "2024 – Present",
+    summary:
+      "Graduate studies in machine learning, deep learning, natural language processing, and large language models, with research in healthcare AI and human behavior.",
+    distinction: "3.9 GPA",
+  },
+  {
+    degree: "B.S. in Computer Science",
+    org: "Southern New Hampshire University",
+    dates: "2019 – 2021",
+    summary:
+      "Undergraduate studies in data structures and algorithms, distributed systems, cloud computing, and mathematics.",
+    distinction: "Summa Cum Laude",
+  },
 ];
 
 export default function WorkPage() {
@@ -47,8 +162,7 @@ export default function WorkPage() {
     <>
       <PageIntro eyebrow="Work" title="Software engineer.">
         <p>
-          Professional experience, technical skills and links.{" "}
-          <span className="text-ink-faint">(Placeholder introduction, to be written.)</span>
+          I’ve made a career out of solving problems with technology. My master’s in artificial intelligence has given me an opportunity to explore interests in human behavior and connection through a different lens. There’s a lot of overlap between my professional and personal interests these days, and I’m enjoying exploring where that takes me.
         </p>
         {links.length > 0 ? (
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[1.0625rem] text-ink">
@@ -79,6 +193,26 @@ export default function WorkPage() {
                   {job.role} <span className="font-normal text-ink-soft">· {job.org}</span>
                 </h3>
                 <p className="mt-1.5 text-[1.0625rem] leading-relaxed text-ink-soft">{job.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section labelledBy="education-heading">
+        <SectionHeading id="education-heading">Education</SectionHeading>
+        <ul className="mt-6 divide-y divide-rule">
+          {education.map((school, i) => (
+            <li key={i} className="grid gap-2 py-6 md:grid-cols-[16rem_1fr] md:gap-10">
+              <p className="text-ink-faint">{school.dates}</p>
+              <div>
+                <h3 className="text-lg font-medium">
+                  {school.degree} <span className="font-normal text-ink-soft">· {school.org}</span>
+                </h3>
+                {school.distinction && <p className="mt-1 text-[0.9375rem] text-ink-faint">{school.distinction}</p>}
+                {school.summary && (
+                  <p className="mt-1.5 text-[1.0625rem] leading-relaxed text-ink-soft">{school.summary}</p>
+                )}
               </div>
             </li>
           ))}

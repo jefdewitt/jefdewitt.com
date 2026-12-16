@@ -3,7 +3,7 @@ import type { Block, Perspective } from "@/content/explore";
 import { YouTubeEmbed } from "./YouTubeEmbed";
 
 const perspectiveLabel: Record<Perspective, string> = {
-  experience: "Lived experience",
+  experience: "Direct experience",
   interpretation: "Interpretation",
   research: "Research",
 };
@@ -55,7 +55,10 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                 <p className="font-sans text-xs font-medium uppercase tracking-[0.08em] text-ink-faint">
                   {perspectiveLabel[block.perspective]}
                 </p>
-                {block.title && <p className="mt-1 font-sans text-base font-medium">{block.title}</p>}
+                {block.title &&
+                  block.title.trim().toLowerCase() !== perspectiveLabel[block.perspective].toLowerCase() && (
+                    <p className="mt-1 font-sans text-base font-medium">{block.title}</p>
+                  )}
                 <div className="mt-2">{block.text}</div>
               </aside>
             );

@@ -47,5 +47,5 @@ next-env.d.ts
 .turbo
 .swc
 
-# static files (kept out of git for now)
-/public
+# private notes
+/docs/**/*.md
