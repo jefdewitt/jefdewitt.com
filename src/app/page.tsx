@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { EntryList } from "@/components/EntryList";
+import { TangledMind } from "@/components/TangledMind";
 import { ToolCard } from "@/components/ToolCard";
 import { TwoSides } from "@/components/TwoSides";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Section, SectionHeading, Tag } from "@/components/ui";
@@ -16,29 +17,29 @@ export default function HomePage() {
 
   return (
     <>
-      {/*
-        Hero. Kept as its own block so a video or portrait can be added
-        beside or beneath the copy later without restructuring the page.
-      */}
-      <Container className="pt-12 pb-12 sm:pt-20 sm:pb-14">
-        <Eyebrow>Technology / Behavior / Human connection</Eyebrow>
-        <h1 className="mt-4 max-w-4xl text-[2.25rem] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[2.875rem]">
-          Being human is a work in progress.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-          Understand yourself. Change your patterns. Build more meaningful relationships.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <ButtonLink href="/tools">
-            Explore free tools <span aria-hidden="true">→</span>
-          </ButtonLink>
-          <Link
-            href="/explore"
-            className="py-3 text-[1.0625rem] font-medium underline decoration-transparent underline-offset-4 transition-colors hover:decoration-sage"
-          >
-            Explore the ideas
-          </Link>
+      {/* Hero: copy on the left, The Tangled Mind on the right (below on mobile). Roughly 55/45. */}
+      <Container className="grid items-center gap-4 pt-12 pb-12 sm:pt-20 sm:pb-14 md:grid-cols-[11fr_9fr] md:gap-10">
+        <div>
+          <Eyebrow>Technology / Behavior / Human connection</Eyebrow>
+          <h1 className="mt-4 max-w-4xl text-[2.25rem] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[2.875rem]">
+            Being human is a work in progress.
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">
+            Understand yourself. Change your patterns. Build more meaningful relationships.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ButtonLink href="/tools">
+              Explore free tools <span aria-hidden="true">→</span>
+            </ButtonLink>
+            <Link
+              href="/explore"
+              className="py-3 text-[1.0625rem] font-medium underline decoration-transparent underline-offset-4 transition-colors hover:decoration-sage"
+            >
+              Explore the ideas
+            </Link>
+          </div>
         </div>
+        <TangledMind className="mx-auto w-full max-w-md md:max-w-[520px]" />
       </Container>
 
       <Section labelledBy="tools-heading">

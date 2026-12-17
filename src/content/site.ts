@@ -48,7 +48,7 @@ export type IconName =
   | "threads";
 
 /**
- * A profile link. Links with an icon show as icons (labels optional);
+ * A profile link. Links with an icon show as icon-only links with a tooltip;
  * links without one show as text joined with " · ".
  * A `null` href hides the link.
  */

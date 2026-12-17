@@ -10,7 +10,6 @@ const sides: {
   title: string;
   summary: string;
   links: ProfileLink[];
-  labels: boolean;
   more: { href: string; label: string };
 }[] = [
   {
@@ -19,7 +18,6 @@ const sides: {
     title: "Engineering & AI",
     summary: "Software engineering, machine learning, research and applied AI.",
     links: profiles.engineering,
-    labels: true,
     more: { href: "/work", label: "Professional background" },
   },
   {
@@ -28,7 +26,6 @@ const sides: {
     title: "BuildThePositivity",
     summary: "Exploring recovery, mental health, relationships and personal change.",
     links: profiles.positivity,
-    labels: false,
     more: { href: "/about", label: "More about me" },
   },
 ];
@@ -48,7 +45,7 @@ export function TwoSides() {
               {side.title}
             </h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">{side.summary}</p>
-            <ProfileLinks links={side.links} labels={side.labels} className="mt-6 text-[1.0625rem]" />
+            <ProfileLinks links={side.links} className="mt-5" />
             <p className="mt-6 text-[1.0625rem]">
               <ArrowLink href={side.more.href} className="text-forest">
                 {side.more.label}

@@ -39,7 +39,7 @@ export function SiteFooter() {
 
         <div>
           <h2 className="text-sm font-medium text-ink-faint">Elsewhere</h2>
-          <div className="mt-4 space-y-4 text-[0.9375rem]">
+          <div className="mt-2 space-y-1 text-[0.9375rem]">
             <ProfileLinks links={profiles.engineering} />
             <ProfileLinks links={profiles.positivity} />
           </div>
