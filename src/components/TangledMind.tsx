@@ -404,7 +404,8 @@ export function TangledMind({ className = "" }: { className?: string }) {
           {/* Chosen by pointer capability, not screen width: a phone or tablet gets the touch hint. */}
           <span className="[@media(hover:none)_and_(pointer:coarse)]:hidden">Hover to explore</span>
           <span className="hidden [@media(hover:none)_and_(pointer:coarse)]:inline">
-            Touch and drag to explore
+            {/* Names the direction that does something from here, so a vertical swipe isn't the first guess. */}
+            {pressed ? "← Drag left to tangle it again" : "Drag right to untangle →"}
           </span>
         </span>
       </figcaption>
