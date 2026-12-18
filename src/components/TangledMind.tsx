@@ -140,6 +140,7 @@ function stageAt(progress: number, current: number): number {
 const RESTING_PATH = threadPath(0, 0);
 
 export function TangledMind({ className = "" }: { className?: string }) {
+  const frameRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const stageRef = useRef<HTMLSpanElement>(null);
   const [pressed, setPressed] = useState(false);
@@ -163,7 +164,8 @@ export function TangledMind({ className = "" }: { className?: string }) {
     const a = anim.current;
     const el = pathRef.current;
     const label = stageRef.current;
-    if (!el || !label) return;
+    const frame = frameRef.current;
+    if (!el || !label || !frame) return;
 
     // Fade the old words out, swap them, fade the new ones in. The text is
     // written straight to the element so the animation never re-renders React.
@@ -222,7 +224,9 @@ export function TangledMind({ className = "" }: { className?: string }) {
     onMotion();
     motion.addEventListener("change", onMotion);
 
-    // Pause entirely while the illustration is scrolled out of view.
+    // Pause entirely while the illustration is scrolled out of view. This
+    // watches the wrapper, not the SVG path: Safari doesn't reliably report
+    // intersections for elements inside an SVG, which left the thread frozen.
     const observer = new IntersectionObserver(([entry]) => {
       a.visible = entry.isIntersecting;
       if (a.visible) {
@@ -232,7 +236,7 @@ export function TangledMind({ className = "" }: { className?: string }) {
         a.raf = 0;
       }
     });
-    observer.observe(el);
+    observer.observe(frame);
 
     return () => {
       motion.removeEventListener("change", onMotion);
@@ -244,13 +248,22 @@ export function TangledMind({ className = "" }: { className?: string }) {
     };
   }, []);
 
+  /**
+   * Input means the thread is on screen, whatever the observer last said, so
+   * a touch or hover always restarts the animation.
+   */
+  const wake = () => {
+    anim.current.visible = true;
+    anim.current.kick();
+  };
+
   const settle = (toggled: boolean) => {
     const a = anim.current;
     a.toggled = toggled;
     a.hovering = false;
     a.target = toggled ? 1 : 0;
     setPressed(toggled);
-    a.kick();
+    wake();
   };
 
   const toggle = () => settle(!anim.current.toggled);
@@ -291,7 +304,7 @@ export function TangledMind({ className = "" }: { className?: string }) {
     }
     a.hovering = true;
     a.target = Math.min(1, Math.max(0, t.startProgress + dx / (t.width * DRAG_SPAN)));
-    a.kick();
+    wake();
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -302,7 +315,7 @@ export function TangledMind({ className = "" }: { className?: string }) {
     const x = (e.clientX - rect.left) / rect.width;
     a.hovering = true;
     a.target = smoothstep((x - 0.06) / 0.88) * MAX_HOVER_PROGRESS;
-    a.kick();
+    wake();
   };
 
   const onPointerLeave = (e: PointerEvent<HTMLDivElement>) => {
@@ -338,6 +351,7 @@ export function TangledMind({ className = "" }: { className?: string }) {
   return (
     <figure className={className}>
       <div
+        ref={frameRef}
         role="button"
         tabIndex={0}
         aria-pressed={pressed}
