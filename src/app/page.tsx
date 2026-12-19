@@ -20,8 +20,7 @@ export default function HomePage() {
       {/* Hero: copy on the left, The Tangled Mind on the right (below on mobile). Roughly 55/45. */}
       <Container className="grid items-center gap-4 pt-12 pb-12 sm:pt-20 sm:pb-14 md:grid-cols-[11fr_9fr] md:gap-10">
         <div>
-          <Eyebrow>Technology / Behavior / Human connection</Eyebrow>
-          <h1 className="mt-4 max-w-4xl text-[2.25rem] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[2.875rem]">
+          <h1 className="max-w-4xl text-[2.25rem] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[2.875rem]">
             Being human is a work in progress.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">
