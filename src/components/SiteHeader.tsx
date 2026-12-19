@@ -14,7 +14,9 @@ export function SiteHeader() {
           {/* Hover, tap or keyboard focus swaps the mark for the tagline. Styles: globals.css. */}
           <button type="button" className="tagline-reveal">
             <span aria-hidden="true" className="tagline-reveal-mark">
-              {"</>"}
+              {"<"}
+              <span className="tagline-reveal-cursor">/</span>
+              {">"}
             </span>
             <span className="tagline-reveal-clip">
               <span className="tagline-reveal-text">

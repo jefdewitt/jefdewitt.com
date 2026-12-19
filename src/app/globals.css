@@ -97,6 +97,20 @@ body {
   transition: opacity 250ms ease;
 }
 
+/*
+ * The slash blinks like a text cursor for 3 seconds on page load. The header
+ * stays mounted between pages, so in-site navigation doesn't replay it.
+ */
+.tagline-reveal-cursor {
+  animation: cursor-blink 1s step-end 3;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Clips the text at the mark's left edge, so it never passes over the name. */
 .tagline-reveal-clip {
   position: absolute;
